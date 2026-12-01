@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive history of automobile propulsion, engineering trade-offs, and the social forces behind technology choices.">
+  <title>The Power Behind the Wheel | Automotive Propulsion History</title>
+  <!-- Deliberately no CSS: this project is HTML and JavaScript only. -->
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header id="top">
+    <h1>The Power Behind the Wheel</h1>
+    <p><strong>How engineering, people, and infrastructure shaped automotive propulsion.</strong></p>
+    <nav aria-label="Main navigation">
+      <a href="#introduction">Introduction</a> |
+      <a href="#timeline">Historical timeline</a> |
+      <a href="#technology">Technology profiles</a> |
+      <a href="#configurator">Car configurator</a> |
+      <a href="#experiments">Unsuccessful experiments</a> |
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+  <hr>
+  <main>
+    <section id="introduction" aria-labelledby="introduction-title">
+      <h2 id="introduction-title">Introduction: Did the best technology win?</h2>
+      <p>Cars did not begin with a single clear propulsion winner. By 1900, steam, electric, and gasoline vehicles were all in commercial production. In the United States that year, 40.1% of automobiles produced were steam-powered, 37.6% electric, and only 22.3% gasoline-powered. By 1904, gasoline accounted for about 86.2% of production. This change happened <em>before</em> the Ford Model T appeared in 1908. <a href="#ref-hadjilambrinos">[Hadjilambrinos 2021]</a></p>
+      <p>Technologies compete in a social setting. Long-distance touring became an increasingly attractive idea; roads, servicing, energy distribution, purchasing habits, engineering design, and manufacturing all shaped what people wanted and could use. A technology could be excellent for one set of drivers and unattractive for another. <a href="#ref-hadjilambrinos">[Hadjilambrinos 2021]</a> <a href="#ref-hochfelder">[Hochfelder and Helper 1996]</a></p>
+      <p><strong>Central question:</strong> What made some automotive propulsion systems dominant, while technically interesting alternatives remained niche products or failed altogether?</p>
+      <p><a href="#configurator">Try the interactive configurator</a> or explore the history first.</p>
+      <h3>U.S. automobile production: a dramatic change</h3>
+      <table border="1" cellpadding="5">
+        <caption>Historical production numbers, not the number of vehicles on the road. Source: Hadjilambrinos (2021), Table 1, from U.S. Census data.</caption>
+        <thead><tr><th scope="col">Year</th><th scope="col">Steam</th><th scope="col">Electric</th><th scope="col">Gasoline / hydrocarbon</th><th scope="col">Total</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1900</th><td>1,681 (40.1%)</td><td>1,575 (37.6%)</td><td>936 (22.3%)</td><td>4,192</td></tr>
+          <tr><th scope="row">1904</th><td>1,568 (7.2%)</td><td>1,425 (6.6%)</td><td>18,699 (86.2%)</td><td>21,692</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <hr>
+    <section id="timeline" aria-labelledby="timeline-title">
+      <h2 id="timeline-title">1. Explore the history</h2>
+      <p>Choose a period to reveal the main engineering challenge, a representative vehicle or technology, and the social conditions behind its adoption.</p>
+      <label for="timeline-period">Historical period:</label>
+      <select id="timeline-period">
+        <option value="early">1880s–1900: Early competition</option>
+        <option value="turn">1900–1920: Gasoline and touring</option>
+        <option value="diesel">1920s–1950s: Mature combustion and diesel</option>
+        <option value="experiments">1950s–1980s: Experimental paths and energy crises</option>
+        <option value="revival">1990s–2000s: Electric revival and hybrids</option>
+        <option value="modern">2010s–present: Several competing solutions</option>
+      </select>
+      <article id="timeline-result" aria-live="polite"><p>Timeline text will appear here when JavaScript runs.</p></article>
+    </section>
+    <hr>
+    <section id="technology" aria-labelledby="tech-title">
+      <h2 id="tech-title">2. How the technologies work</h2>
+      <p>These are individual <strong>explanations</strong>, not a second ranking tool. The configurator below performs the comparisons in the context of a driver's needs.</p>
+      <h3>Steam engine</h3>
+      <p><strong>Mechanism:</strong> A burner heats water to make pressurized steam, which drives an engine connected to the wheels. Combustion takes place outside the power-producing cylinders.</p>
+      <p><strong>Strengths:</strong> High starting torque and an existing base of steam-engine knowledge. <strong>Trade-offs:</strong> Warm-up, water replenishment, boiler and burner maintenance, and several systems to monitor. It remained an early competitor but lost passenger-car market share as other vehicles and support systems improved. <a href="#ref-hadjilambrinos">[Hadjilambrinos 2021]</a></p>
+      <h3>Gasoline internal combustion</h3>
+      <p><strong>Mechanism:</strong> A fuel-air mixture burns inside cylinders; expanding gases move pistons, turning a crankshaft and drivetrain.</p>
+      <p><strong>Strengths:</strong> A compact liquid fuel carries substantial energy, making long-range touring feasible; the technology eventually benefited from large-scale manufacturing and fuel distribution. <strong>Trade-offs:</strong> Mechanical complexity, combustion emissions, and fuel and maintenance costs. Early cars could be hard to start; inventions such as electric starting reduced this problem. <a href="#ref-hadjilambrinos">[Hadjilambrinos 2021]</a> <a href="#ref-kettering">[Kettering 1916]</a></p>
+      <h3>Diesel internal combustion</h3>
+      <p><strong>Mechanism:</strong> An engine compresses air to a high temperature, then injects fuel, causing ignition without a gasoline-style spark plug.</p>
+      <p><strong>Strengths:</strong> Many diesel engines use less fuel than comparable gasoline engines for the same work, making them attractive in high-use applications such as freight, buses, trucks, and some passenger cars. <strong>Trade-offs:</strong> Heavier, more expensive engines and sophisticated emissions controls; nitrogen oxides and particulate emissions require attention. Diesel became important for heavy transportation before becoming widespread in some passenger-car markets. The Mercedes-Benz 260 D entered series production in 1936. <a href="#ref-smil">[Smil 2007]</a> <a href="#ref-mercedes">[Mercedes-Benz]</a></p>
+      <h3>Battery-electric vehicle (BEV)</h3>
+      <p><strong>Mechanism:</strong> A rechargeable battery stores electricity, a power controller regulates it, and an electric motor turns the wheels.</p>
+      <p><strong>Strengths:</strong> Efficient electric drive, quiet operation, no tailpipe emissions, regenerative braking in modern designs, and fewer moving components in the motor/drivetrain. <strong>Trade-offs:</strong> Battery cost, charging time and availability, and lifecycle impacts from electricity generation and manufacturing. Fewer moving parts can lower routine mechanical service needs, but do <em>not</em> prove that every EV is more reliable: batteries, electronics, and repair networks also matter. <a href="#ref-eisler">[Eisler 2022]</a></p>
+      <h3>Conventional hybrid (HEV)</h3>
+      <p><strong>Mechanism:</strong> A gasoline engine works with an electric motor and smaller battery. Regenerative braking captures some energy otherwise lost as heat.</p>
+      <p><strong>Strengths:</strong> Lower fuel consumption in many driving situations and no need to plug in. <strong>Trade-offs:</strong> Two interacting propulsion systems add manufacturing and service complexity; gasoline and exhaust emissions remain. Modern hybrids became a commercial bridge between conventional combustion and electric propulsion. <a href="#ref-eisler">[Eisler 2022]</a></p>
+      <h3>Plug-in hybrid (PHEV)</h3>
+      <p><strong>Mechanism:</strong> Combines a gasoline engine with a larger rechargeable battery that can be charged externally.</p>
+      <p><strong>Strengths:</strong> Can cover some journeys using electricity while retaining gasoline for longer trips. <strong>Trade-offs:</strong> Two propulsion systems, purchase cost, and variable real-world savings: benefits depend strongly on how regularly the owner charges it. This is treated separately from a conventional hybrid in the configurator.</p>
+      <h3>Hydrogen fuel-cell electric (FCEV)</h3>
+      <p><strong>Mechanism:</strong> Hydrogen combines electrochemically with oxygen in a fuel cell to generate electricity for an electric motor.</p>
+      <p><strong>Strengths:</strong> Fast refueling where stations exist and no harmful tailpipe exhaust from the fuel-cell reaction (water is released). <strong>Trade-offs:</strong> Limited hydrogen stations, costs of producing/compressing/transporting hydrogen, and environmental effects that depend on its production method. A hydrogen car is only practical where the driver can actually refuel it. <a href="#ref-eisler">[Eisler 2022]</a></p>
+    </section>
+    <hr>
+    <section id="infrastructure" aria-labelledby="infra-title">
+      <h2>3. The infrastructure question is more complicated than “gas has stations, electric does not”</h2>
+      <h3>Early gasoline: distribution existed before the modern gas station</h3>
+      <p>Petroleum products and fuel sellers predated mass automobile ownership. Early motorists could buy gasoline through existing commercial channels, including stores and suppliers, but dedicated stations, standardized distribution, and convenient nationwide roadside fueling developed gradually. Access varied by place. Gasoline's advantage was not a fully finished system in 1900; it was a developing network that could expand alongside the gasoline car. <a href="#ref-hadjilambrinos">[Hadjilambrinos 2021]</a> <a href="#ref-doe">[U.S. DOE]</a></p>
+      <h3>Early electricity: an existing grid did not mean universal car charging</h3>
+      <p>Some cities already had electric power networks in the late nineteenth century. Yet rural homes often lacked service; voltage, equipment, connections, and charging arrangements varied. Some taxi fleets used centralized garages where batteries could be charged or managed. Therefore the important question is <em>where a particular car could reliably recharge</em>, not whether society knew how to generate electricity. <a href="#ref-hadjilambrinos">[Hadjilambrinos 2021]</a> <a href="#ref-eisler">[Eisler 2022]</a></p>
+      <h3>Today: widespread electricity is different from convenient vehicle charging</h3>
+      <p>Many homes and businesses have grid electricity, but apartment parking, available circuits, charger ownership, public charger locations, charging speed, and reliability can make using that electricity for a car difficult. Likewise, hydrogen's theoretical refueling speed cannot compensate for an absent station. The configurator treats energy access as a condition of a specific user's life rather than a simple yes/no property of a technology. <a href="#ref-eisler">[Eisler 2022]</a> <a href="#ref-doe">[U.S. DOE]</a></p>
+      <h3>Initial cost is not the same as operating cost</h3>
+      <p><strong>Initial cost</strong> means purchase price and needed equipment (for example, a charger installation). <strong>Operating cost</strong> means energy, regular maintenance, repair, and possible major replacements over years. A car that costs more to buy might be cheaper to run; a simple drivetrain may still require expensive battery or electronics repairs. Historical prices and electricity tariffs varied widely, so this site's cost comparisons are qualitative—not invented dollar estimates. <a href="#ref-mccarthy">[McCarthy 2007]</a> <a href="#ref-eisler">[Eisler 2022]</a></p>
+    </section>
+    <hr>
+    <section id="configurator" aria-labelledby="config-title">
+      <h2 id="config-title">4. Configure a car for your needs</h2>
+      <p>You are not selecting the historically “best” engine. You are exploring how a driver with specific needs might weigh the available choices. Select a period, then answer distinct questions about <strong>long trips, energy access, upfront cost, operating cost, repair access, and tailpipe air pollution</strong>.</p>
+      <form id="config-form">
+        <fieldset>
+          <legend>1. Historical setting</legend>
+          <label for="era">When are you choosing a vehicle?</label>
+          <select id="era" name="era">
+            <option value="early">1900–1910: Steam, gasoline, electric</option>
+            <option value="mid">1950–1980: Gasoline, diesel, niche electric</option>
+            <option value="modern">2015–present: Gasoline, diesel, hybrid, plug-in, hydrogen</option>
+          </select>
+          <p id="era-note" aria-live="polite"></p>
+        </fieldset>
+        <fieldset>
+          <legend>2. Travel pattern (not a general “convenience” score)</legend>
+          <label for="long-trips">How often do you <em>need</em> your car for a trip of about 150+ miles / 240+ km in a day?</label>
+          <select id="long-trips" name="long-trips">
+            <option value="rare">Rarely or never</option>
+            <option value="monthly">A few times per year / about monthly</option>
+            <option value="often">Weekly or more</option>
+          </select>
+          <p>Why this question? It represents <em>dependence on extended trips</em>, not a duplicated question about local fueling. Poor roads and few charging/fueling locations also affected what “long-distance” meant in the early era.</p>
+        </fieldset>
+        <fieldset>
+          <legend>3. Realistic energy access in your era</legend>
+          <div id="early-access-fields">
+            <label for="early-access">In approximately 1900, what can you reliably access near home or your workplace?</label>
+            <select id="early-access" name="early-access">
+              <option value="both">A place to charge batteries and a way to buy gasoline</option>
+              <option value="electric">Battery charging / an electric fleet garage, but gasoline is difficult to obtain</option>
+              <option value="gas">Gasoline supplies, but no reliable place to charge a vehicle</option>
+              <option value="neither">Neither is particularly convenient</option>
+            </select>
+          </div>
+          <div id="mid-access-fields" hidden>
+            <label for="mid-access">In the mid-twentieth century, what service is available?</label>
+            <select id="mid-access" name="mid-access">
+              <option value="both">Gasoline and diesel fuel are easy to obtain</option>
+              <option value="gas">Gasoline is easy to obtain, diesel less available</option>
+              <option value="depot">Gasoline/diesel and dedicated charging for a niche EV are available</option>
+              <option value="limited">Liquid fuel supply is inconvenient</option>
+            </select>
+          </div>
+          <div id="modern-access-fields" hidden>
+            <p><label for="modern-charging">How could you charge a plug-in vehicle?</label>
+              <select id="modern-charging" name="modern-charging">
+                <option value="home">Reliable home or workplace charging</option>
+                <option value="public">Reliable public charging, but no home charger</option>
+                <option value="none">No conveniently accessible charging</option>
+              </select></p>
+            <p><label for="modern-hydrogen">Is a working hydrogen station practical for your regular routes?</label>
+              <select id="modern-hydrogen" name="modern-hydrogen">
+                <option value="no">No / unsure</option>
+                <option value="yes">Yes, I have verified access</option>
+              </select></p>
+            <p><label for="modern-diesel">Can you routinely buy diesel fuel and find suitable diesel service?</label>
+              <select id="modern-diesel" name="modern-diesel">
+                <option value="yes">Yes</option>
+                <option value="no">Not conveniently</option>
+              </select></p>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>4. Your separate priorities</legend>
+          <p>These questions are about different things. Choosing “very important” gives that feature more influence in the illustrative recommendation.</p>
+          <p><label for="initial-priority"><strong>Low initial cost:</strong> How important is spending less to purchase the car and any needed charging equipment?</label>
+          <select id="initial-priority" name="initial-priority"><option value="3">Very important</option><option value="2" selected>Somewhat important</option><option value="1">Not a priority</option></select></p>
+          <p><label for="operating-priority"><strong>Low ongoing costs:</strong> How important are energy, routine maintenance, and long-term running expenses?</label>
+          <select id="operating-priority" name="operating-priority"><option value="3">Very important</option><option value="2" selected>Somewhat important</option><option value="1">Not a priority</option></select></p>
+          <p><label for="service-priority"><strong>Ease of repair / reliability:</strong> How important is having proven technology, parts, and experienced repair services nearby?</label>
+          <select id="service-priority" name="service-priority"><option value="3">Very important</option><option value="2" selected>Somewhat important</option><option value="1">Not a priority</option></select></p>
+          <p><label for="emissions-priority"><strong>Tailpipe air pollution:</strong> How important is minimizing direct vehicle exhaust? (Whole-life emissions are discussed separately.)</label>
+          <select id="emissions-priority" name="emissions-priority"><option value="3">Very important</option><option value="2" selected>Somewhat important</option><option value="1">Not a priority</option></select></p>
+        </fieldset>
+        <p><button type="submit">Compare propulsion options for my choices</button> <button type="reset">Reset choices</button></p>
+      </form>
+      <article id="config-results" aria-live="polite" aria-atomic="true"><p>Choose your preferences, then select “Compare propulsion options.”</p></article>
+      <p><small><strong>Model limitation:</strong> The points in this educational prototype are transparent, subjective weights based on broad historical trade-offs—not measured reliability statistics, historical prices, or a real purchase recommendation. Results change by time and infrastructure. No design is presented as universally superior.</small></p>
+    </section>
+    <hr>
+    <section id="experiments" aria-labelledby="experiments-title">
+      <h2 id="experiments-title">5. Experimental paths: technologies that did not become ordinary passenger-car choices</h2>
+      <p>These cases are <strong>historical investigations, not selectable consumer vehicles in the configurator</strong>. A working experimental car and a speculative design are not equivalent.</p>
+      <details>
+        <summary><strong>Gas turbines: the 1963 Chrysler Turbine Car (operating prototype)</strong></summary>
+        <p>A gas turbine burns fuel to spin turbine machinery rather than driving a piston engine. Chrysler lent 50 operating turbine cars to members of the public in 1963. Drivers appreciated the smooth operation and relatively low maintenance, but reported disappointing fuel economy and acceleration. Production costs, practical efficiency, and the economics of supporting a different engine system helped limit this idea. The example shows why mechanical elegance is not enough for mass adoption. <a href="#ref-turbine">[The Henry Ford, Chrysler Turbine Car]</a></p>
+        <p><a href="https://www.thehenryford.org/collections/explore/artifact/33367" target="_blank" rel="noopener noreferrer">View the museum artifact and historical photograph</a>.</p>
+      </details>
+      <details>
+        <summary><strong>Nuclear cars: the 1958 Ford Nucleon (nonfunctional concept model)</strong></summary>
+        <p>Ford's Nucleon imagined an automobile powered by a small nuclear reactor. It never became a functioning automobile: Ford built a scale model, not a tested nuclear-powered car. Shielding, safety, cost, and the impracticality of a miniature automotive reactor made the concept profoundly different from a commercially available propulsion option. Its importance here is how futuristic enthusiasm can outrun engineering feasibility. <a href="#ref-nucleon">[The Henry Ford, Nucleon]</a></p>
+        <p><a href="https://www.thehenryford.org/collections/explore/artifact/403678" target="_blank" rel="noopener noreferrer">View the museum's Nucleon scale model</a>.</p>
+      </details>
+      <details>
+        <summary><strong>Why not rank these against real cars?</strong></summary>
+        <p>For a credible comparison, the vehicle must actually exist as a usable consumer product in the period being simulated. A turbine prototype can illustrate unsuccessful commercialization. A nonfunctional nuclear model can illustrate a gap between imagination and engineering reality. Neither should receive invented purchase prices, repair-network scores, or everyday refueling scores.</p>
+      </details>
+    </section>
+    <hr>
+    <section id="conclusion">
+      <h2>6. What should visitors take away?</h2>
+      <p>An electric vehicle can be an excellent urban car and a poor choice where electricity is unavailable. Diesel propulsion can offer advantages for heavily used vehicles yet face added costs and emissions constraints. A modern EV may use an existing electric grid, but still require new equipment and new charging habits. Even an ingenious turbine prototype may fail to become economical. The “winning” technology depends not only on its physical design but on what people need, what networks support it, and what industry can produce and maintain. <a href="#ref-mccarthy">[McCarthy 2007]</a> <a href="#ref-eisler">[Eisler 2022]</a></p>
+      <p><a href="#top">Return to the top</a></p>
+    </section>
+  </main>
+  <hr>
+  <footer id="sources">
+    <h2>Sources and further reading</h2>
+    <p>Research and museum sources. Links open publisher, journal, patent, or museum information. Citations use Chicago author–date style.</p>
+    <ol>
+      <li id="ref-eisler">Eisler, Matthew N. 2022. <em>Age of Auto Electric: Environment, Energy, and the Quest for the Sustainable Car</em>. Cambridge, MA: MIT Press. <a href="https://mitpress.mit.edu/9780262544573/age-of-auto-electric/" target="_blank" rel="noopener noreferrer">Publisher</a>.</li>
+      <li id="ref-ford">Ford Motor Company. 1908. “The Ford Four Cylinder.” Advertisement for the 1909 Model T, October 1. The Henry Ford, object 64.167.19.440. <a href="https://www.thehenryford.org/collections/explore/artifact/331428" target="_blank" rel="noopener noreferrer">Museum primary source</a>.</li>
+      <li id="ref-hadjilambrinos">Hadjilambrinos, Constantine. 2021. “Reexamining the Automobile’s Past: What Were the Critical Factors That Determined the Emergence of the Internal Combustion Engine as the Dominant Automotive Technology?” <em>Bulletin of Science, Technology &amp; Society</em> 41 (2–3): 58–71. <a href="https://doi.org/10.1177/02704676211036334" target="_blank" rel="noopener noreferrer">Article</a>.</li>
+      <li id="ref-hochfelder">Hochfelder, David, and Susan Helper. 1996. “Suppliers and Product Development in the Early American Automobile Industry.” <em>Business and Economic History</em> 25 (2): 39–51. <a href="https://www.jstor.org/stable/23703000" target="_blank" rel="noopener noreferrer">Article</a>.</li>
+      <li id="ref-kettering">Kettering, Charles F. 1916. “Engine Starting, Lighting, and Ignition System.” U.S. Patent 1,171,055, issued February 8, 1916. <a href="https://patents.google.com/patent/US1171055A/en" target="_blank" rel="noopener noreferrer">Historical patent (primary source)</a>.</li>
+      <li id="ref-mccarthy">McCarthy, Tom. 2007. <em>Auto Mania: Cars, Consumers, and the Environment</em>. New Haven, CT: Yale University Press. <a href="https://www.jstor.org/stable/j.ctt5vktpk" target="_blank" rel="noopener noreferrer">Book</a>.</li>
+      <li id="ref-smil">Smil, Vaclav. 2007. “The Two Prime Movers of Globalization: History and Impact of Diesel Engines and Gas Turbines.” <em>Journal of Global History</em> 2 (3): 373–394. <a href="https://doi.org/10.1017/S1740022807002331" target="_blank" rel="noopener noreferrer">Article</a>.</li>
+      <li id="ref-doe">U.S. Department of Energy. 2014. “The History of the Electric Car.” <a href="https://www.energy.gov/articles/history-electric-car" target="_blank" rel="noopener noreferrer">Historical overview</a>.</li>
+      <li id="ref-mercedes">Mercedes-Benz. n.d. “E for Epoch-Making: The History of the Mercedes-Benz E-Class.” <a href="https://media.mercedes-benz.com/en/article/80c034f7-82c7-4232-8530-f6176b63405c" target="_blank" rel="noopener noreferrer">Historical manufacturer overview</a>.</li>
+      <li id="ref-turbine">The Henry Ford. n.d. “1963 Chrysler Gas Turbine Sedan.” <a href="https://www.thehenryford.org/collections/explore/artifact/33367" target="_blank" rel="noopener noreferrer">Museum artifact</a>.</li>
+      <li id="ref-nucleon">The Henry Ford. n.d. “Scale Model of the Nucleon, a 1958 Ford Motor Company Styling Conception for an Atomic-Powered Car.” <a href="https://www.thehenryford.org/collections/explore/artifact/403678" target="_blank" rel="noopener noreferrer">Museum artifact</a>.</li>
+    </ol>
+    <p><small>Educational project draft. Historical outcomes were contingent and did not arise from any single factor; the configurator intentionally avoids numerical historical-cost claims. No CSS stylesheets or inline CSS are used.</small></p>
+  </footer>
+</body>
+</html>
