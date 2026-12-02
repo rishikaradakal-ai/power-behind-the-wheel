@@ -683,7 +683,6 @@ function renderComparison(data) {
       <p>Each broadly available vehicle receives a qualitative score from 0 (poor fit) to 3 (strong fit) for trip use, initial cost, operating expenses, access to servicing, and tailpipe emissions. Trip suitability receives a factor of 3; your other priorities receive weights of 1, 2, or 3. Small era-specific infrastructure adjustments reflect the historical U.S. support system. Niche or regionally unavailable vehicles are discussed without being presented as generally available. These are illustrative judgments, not measured vehicle specifications or numerical cost estimates.</p>
       <p><strong>Your factor weights:</strong> ${selectedWeights}.</p>
       <p><strong>Illustrative fit points:</strong> ${best.car.title} = ${best.score}${runnerUp ? `; ${runnerUp.car.title} = ${runnerUp.score}` : ""}. These scores do not represent performance measurements or confidence percentages.</p>
-      <p>The assumptions can be changed in the JavaScript at the bottom of <code>index.html</code> under <code>CARS</code>, <code>ERA_INFRA_POINTS</code>, and <code>calculateResults</code>.</p>
     </details>
   `;
 }
